@@ -1,0 +1,109 @@
+# Store Sales Analysis (Python, pandas)
+
+An end-to-end analysis of six months of grocery store sales: cleaning messy billing data, finding which products really make money, and discovering when sales peak.
+
+> **Note:** the dataset is synthetic. I generated it with `make_data.py` so the project can be shared publicly. The figures illustrate the method and are not facts about a real shop.
+
+## Business questions
+
+1. Which products bring in the most revenue and the most profit?
+2. Which products have thin margins?
+3. Which weekdays and months are busiest?
+4. How big is the festival-week spike, and how should the shop prepare for it?
+
+## Dataset
+
+- 183 days of billing records, 1 June to 30 November 2026
+- 15 products across 9 categories
+- 34,563 raw rows, 34,463 after cleaning (one row is one item sold on a bill)
+- Columns: bill number, date, customer ID, product, category, quantity, cost price, selling price, payment mode
+
+## Data cleaning
+
+The raw data contains typical real-world problems, which I fixed in the notebook:
+
+- **Inconsistent product names:** lowercase names with trailing spaces were standardised, bringing the product list back to 15 distinct items.
+- **100 duplicate rows:** removed, because they would count the same sale twice and inflate revenue.
+- **151 missing payment modes:** labelled "Unknown" instead of deleting the rows or guessing, so no real sales were lost.
+- **Dates stored as text:** converted to real dates so sales can be grouped by month and weekday.
+- **New columns:** revenue, profit, month and weekday.
+
+## Key findings
+
+| # | Finding | Evidence | Suggested action |
+|---|---------|----------|------------------|
+| 1 | The top revenue product is not the top profit product | Sunflower Oil has the highest revenue (about ₹6.9 lakh) but only a 9.2% margin. Toor Dal earns the most profit (₹91,960) | Review oil pricing and protect Toor Dal stock |
+| 2 | Four staples sell a lot but earn little | Oil, milk, rice and sugar are about 39% of revenue but only 28% of profit | Keep them competitively priced to bring customers in |
+| 3 | Spices punch above their weight | Turmeric and red chilli are about 6% of revenue but 12% of profit, with margins of 30% and 25% | Promote spices at the checkout counter |
+| 4 | Weekends are the busiest days | A weekend day earns about ₹25,700 against ₹19,400 on a weekday (32.7% more). Weekends are 28.4% of days but 34.5% of revenue | Fill shelves before Saturday and add weekend staff |
+| 5 | The festival week is a big, short spike | 3-8 November averaged about ₹35,200 per day, about 67% above ordinary days of the same type, worth roughly ₹85,000 extra | Stock up and add staff for festival weeks |
+
+**Method notes**
+
+- Revenue per day was used instead of totals, because Monday occurs 27 times in the period and every other weekday 26 times.
+- The festival window includes two weekend days, so it was compared with normal weekdays and weekends separately. This lowered the boost only slightly, from 69.9% to 67.3%.
+- A monthly view hides the festival spike: November as a whole was only about 10% above the other months.
+## Charts
+
+**Weekend days earn about a third more than weekdays**
+
+![Average revenue per day by weekday](images/weekday_revenue_per_day.png)
+
+**The festival week (shaded) is a short, sharp spike that a monthly view hides**
+
+![Daily revenue with the festival week shaded](images/daily_revenue.png)
+
+**Toor Dal earns the most profit, while oil and milk earn little for their sales**
+
+![Total profit by product](images/profit_by_product.png)
+## Repository structure
+
+```
+store-sales-analysis/
+├── Data/
+│   ├── sales_raw.csv       (generated data, with deliberate mess)
+│   └── sales_clean.csv     (cleaned data used for the analysis)
+├── Notebook/
+│   └── analysis.ipynb      (cleaning, analysis, charts and findings)
+├── images/                 (charts used in this README)
+├── make_data.py            (creates the synthetic dataset)
+└── README.md
+```
+
+## How to run
+
+1. Install Python 3.10 or newer, then install the libraries:
+
+   ```
+   pip install pandas numpy matplotlib jupyter
+   ```
+
+2. Generate the raw data:
+
+   ```
+   python make_data.py
+   ```
+
+3. Open `Notebook/analysis.ipynb` in VS Code or Jupyter and choose **Run All**.
+
+*Built and tested on Windows. On macOS or Linux, folder names are case-sensitive, so rename `Data` and `Notebook` to lowercase if a file path is not found.*
+
+## Skills demonstrated
+
+- **Python and pandas:** loading, inspecting, cleaning and reshaping data (`groupby`, `agg`, `fillna`, `drop_duplicates`, date handling)
+- **Data cleaning:** duplicates, inconsistent text, missing values and wrong data types
+- **Exploratory analysis:** revenue, profit and margin by product; patterns by month, weekday and festival days
+- **Fair comparisons:** per-day averages and like-for-like benchmarks instead of raw totals
+- **Visualisation:** matplotlib charts
+- **Business communication:** every finding comes with evidence and a suggested action
+- **Git and GitHub:** version control, merging, and publishing a project
+
+## Next steps (planned)
+
+- Repeat the analysis with SQL queries on the same data
+- Build an interactive dashboard in Power BI or Tableau Public
+
+## Author
+
+Saisree, [GitHub: Saisree-bit](https://github.com/Saisree-bit)
+
