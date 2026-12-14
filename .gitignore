@@ -1,0 +1,5 @@
+# generated database, rebuilt by Notebook/sql_analysis.ipynb
+Data/store_sales.db
+
+# notebook auto-save folder
+.ipynb_checkpoints/

@@ -56,6 +56,38 @@ The raw data contains typical real-world problems, which I fixed in the notebook
 **Toor Dal earns the most profit, while oil and milk earn little for their sales**
 
 ![Total profit by product](images/profit_by_product.png)
+
+
+## SQL analysis
+
+The same cleaned data is loaded into a SQLite database and queried with SQL. The database is built by `Notebook/sql_analysis.ipynb`, and every query is saved in [`queries.sql`](queries.sql).
+
+**Tables**
+
+- `sales`: the cleaned billing lines (34,463 rows)
+- `suppliers`: one supplier per product (supplier names are made up)
+
+**What the queries cover**
+
+- Filtering and sorting: `WHERE`, `ORDER BY`, `LIMIT`
+- Summaries by group: `GROUP BY` with `SUM`, `COUNT` and `AVG` (revenue and profit per product, month and weekday)
+- Calculated columns: profit margin and revenue per day
+- `CASE` to put weekdays in calendar order
+- A `JOIN` between sales and suppliers, with a row-count check so the join neither drops nor duplicates rows
+
+**Example result: revenue, profit and margin by supplier**
+
+| Supplier | Revenue (Rs) | Profit (Rs) | Margin |
+|----------|--------------|-------------|--------|
+| Lakshmi Wholesale | 1,569,299 | 215,247 | 13.7% |
+| Annapurna Agencies | 1,384,950 | 190,611 | 13.8% |
+| Sai Daily Needs | 597,515 | 94,650 | 15.8% |
+| Balaji Distributors | 327,828 | 61,340 | 18.7% |
+
+Lakshmi Wholesale supplies the staples, which sell in volume but earn the least per rupee, while Balaji Distributors is the smallest supplier with the best margin.
+
+**To rebuild the database:** run the cells in `Notebook/sql_analysis.ipynb`. They create `Data/store_sales.db` from `Data/sales_clean.csv`, so the database file is not stored in this repository.
+
 ## Repository structure
 
 ```
@@ -64,8 +96,10 @@ store-sales-analysis/
 │   ├── sales_raw.csv       (generated data, with deliberate mess)
 │   └── sales_clean.csv     (cleaned data used for the analysis)
 ├── Notebook/
-│   └── analysis.ipynb      (cleaning, analysis, charts and findings)
+│   ├── analysis.ipynb      (cleaning, analysis, charts and findings)
+│   └── sql_analysis.ipynb  (builds the SQLite database and runs the queries)
 ├── images/                 (charts used in this README)
+├── queries.sql             (all SQL queries)
 ├── make_data.py            (creates the synthetic dataset)
 └── README.md
 ```
@@ -88,9 +122,11 @@ store-sales-analysis/
 
 *Built and tested on Windows. On macOS or Linux, folder names are case-sensitive, so rename `Data` and `Notebook` to lowercase if a file path is not found.*
 
+
 ## Skills demonstrated
 
 - **Python and pandas:** loading, inspecting, cleaning and reshaping data (`groupby`, `agg`, `fillna`, `drop_duplicates`, date handling)
+- **SQL (SQLite):** `SELECT`, `WHERE`, `GROUP BY`, aggregate functions, `CASE` and `JOIN`, with a row-count check after joining
 - **Data cleaning:** duplicates, inconsistent text, missing values and wrong data types
 - **Exploratory analysis:** revenue, profit and margin by product; patterns by month, weekday and festival days
 - **Fair comparisons:** per-day averages and like-for-like benchmarks instead of raw totals
@@ -100,7 +136,7 @@ store-sales-analysis/
 
 ## Next steps (planned)
 
-- Repeat the analysis with SQL queries on the same data
+- Add a simple sales forecast and test it on held-out weeks
 - Build an interactive dashboard in Power BI or Tableau Public
 
 ## Author
