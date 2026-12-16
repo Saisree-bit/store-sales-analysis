@@ -88,6 +88,26 @@ Lakshmi Wholesale supplies the staples, which sell in volume but earn the least 
 
 **To rebuild the database:** run the cells in `Notebook/sql_analysis.ipynb`. They create `Data/store_sales.db` from `Data/sales_clean.csv`, so the database file is not stored in this repository.
 
+## Sales forecast
+
+A simple forecast, tested on data it had not seen. The last 28 days (3-30 November) were held out, and each day was predicted with the average revenue of the same weekday in the 155 training days (1 June to 2 November). The code is in `Notebook/forecast.ipynb`.
+
+![Forecast vs actual revenue, 3-30 November](images/forecast_vs_actual.png)
+
+| Period | Weekday forecast: average error | One-number baseline: average error | Improvement |
+|--------|--------------------------------|------------------------------------|-------------|
+| All 28 days | Rs 5,100 | Rs 5,970 | 15% lower |
+| Without the festival week | Rs 2,652 (14.8%) | Rs 3,680 | 28% lower |
+| Festival week only (6 days) | Rs 14,073 (40.0%) | not compared | |
+
+**What the test shows**
+
+- On ordinary days the forecast is off by about Rs 2,650 a day (14.8%), and the weekday pattern beats a single overall average by 28%.
+- It misses the festival week by about 40%. The training days contain no festival days, so the model predicted ordinary days. The missed revenue (6 days x about Rs 14,000) is close to the roughly Rs 85,000 of extra festival revenue found in the festival analysis.
+- A better version would add a festival flag or a known festival uplift. This one is deliberately simple, so its limit is easy to see.
+
+*The data is synthetic, so the figures illustrate the method and are not facts about a real shop.*
+
 ## Repository structure
 
 ```
@@ -97,7 +117,8 @@ store-sales-analysis/
 │   └── sales_clean.csv     (cleaned data used for the analysis)
 ├── Notebook/
 │   ├── analysis.ipynb      (cleaning, analysis, charts and findings)
-│   └── sql_analysis.ipynb  (builds the SQLite database and runs the queries)
+│   ├── sql_analysis.ipynb  (builds the SQLite database and runs the queries)
+│   └── forecast.ipynb      (weekday forecast tested on held-out days)
 ├── images/                 (charts used in this README)
 ├── queries.sql             (all SQL queries)
 ├── make_data.py            (creates the synthetic dataset)
@@ -127,6 +148,7 @@ store-sales-analysis/
 
 - **Python and pandas:** loading, inspecting, cleaning and reshaping data (`groupby`, `agg`, `fillna`, `drop_duplicates`, date handling)
 - **SQL (SQLite):** `SELECT`, `WHERE`, `GROUP BY`, aggregate functions, `CASE` and `JOIN`, with a row-count check after joining
+- **Forecasting:** weekday-average forecast tested on 28 held-out days, compared with a one-number baseline, with separate error figures for ordinary days and the festival week
 - **Data cleaning:** duplicates, inconsistent text, missing values and wrong data types
 - **Exploratory analysis:** revenue, profit and margin by product; patterns by month, weekday and festival days
 - **Fair comparisons:** per-day averages and like-for-like benchmarks instead of raw totals
@@ -136,7 +158,7 @@ store-sales-analysis/
 
 ## Next steps (planned)
 
-- Add a simple sales forecast and test it on held-out weeks
+- Add a festival flag so the forecast can anticipate festival weeks
 - Build an interactive dashboard in Power BI or Tableau Public
 
 ## Author
