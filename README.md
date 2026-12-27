@@ -108,6 +108,24 @@ A simple forecast, tested on data it had not seen. The last 28 days (3-30 Novemb
 
 *The data is synthetic, so the figures illustrate the method and are not facts about a real shop.*
 
+## Power BI dashboard
+
+An interactive dashboard built from `Data/sales_clean.csv`, with DAX measures for total revenue, total profit, margin % and revenue per day.
+
+![Store sales dashboard](Dashboard/store_sales_dashboard.png)
+
+**What it shows**
+
+- Summary cards: total revenue, total profit and margin %
+- Revenue per day by month and by weekday (per-day figures, so months and weekdays compare fairly)
+- Daily revenue trend, including the November festival peak
+- Profit by product and revenue by payment mode
+- A category slicer that filters every visual
+
+**Files:** `Dashboard/store_sales_dashboard.pbix` (open it with Power BI Desktop, which is free for Windows) and `Dashboard/store_sales_dashboard.pdf` (a printable copy of the page).
+
+*The report contains the imported data, so it opens without the CSV. Refreshing it requires changing the data source path to your own copy of `Data/sales_clean.csv`. The data is synthetic.*
+
 ## Repository structure
 
 ```
@@ -120,6 +138,10 @@ store-sales-analysis/
 │   ├── sql_analysis.ipynb  (builds the SQLite database and runs the queries)
 │   └── forecast.ipynb      (weekday forecast tested on held-out days)
 ├── images/                 (charts used in this README)
+├── Dashboard/
+│   ├── store_sales_dashboard.pbix  (Power BI report)
+│   ├── store_sales_dashboard.pdf   (printable copy)
+│   └── store_sales_dashboard.png   (dashboard screenshot)
 ├── queries.sql             (all SQL queries)
 ├── make_data.py            (creates the synthetic dataset)
 └── README.md
@@ -148,18 +170,19 @@ store-sales-analysis/
 
 - **Python and pandas:** loading, inspecting, cleaning and reshaping data (`groupby`, `agg`, `fillna`, `drop_duplicates`, date handling)
 - **SQL (SQLite):** `SELECT`, `WHERE`, `GROUP BY`, aggregate functions, `CASE` and `JOIN`, with a row-count check after joining
+- **Power BI:** DAX measures, slicers and an interactive dashboard (revenue, profit, margin %, revenue per day)
 - **Forecasting:** weekday-average forecast tested on 28 held-out days, compared with a one-number baseline, with separate error figures for ordinary days and the festival week
 - **Data cleaning:** duplicates, inconsistent text, missing values and wrong data types
 - **Exploratory analysis:** revenue, profit and margin by product; patterns by month, weekday and festival days
 - **Fair comparisons:** per-day averages and like-for-like benchmarks instead of raw totals
-- **Visualisation:** matplotlib charts
+- **Visualisation:** matplotlib charts and Power BI visuals (bar, line and donut charts, cards, slicers)
 - **Business communication:** every finding comes with evidence and a suggested action
 - **Git and GitHub:** version control, merging, and publishing a project
 
 ## Next steps (planned)
 
+- Add a second dashboard page with margin % by product and a top-customers table
 - Add a festival flag so the forecast can anticipate festival weeks
-- Build an interactive dashboard in Power BI or Tableau Public
 
 ## Author
 
