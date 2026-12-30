@@ -126,6 +126,19 @@ An interactive dashboard built from `Data/sales_clean.csv`, with DAX measures fo
 
 *The report contains the imported data, so it opens without the CSV. Refreshing it requires changing the data source path to your own copy of `Data/sales_clean.csv`. The data is synthetic.*
 
+## Excel analysis
+
+A category summary built in Excel from the cleaned data (synthetic).
+
+- Pivot table of revenue, profit and margin % by category, with a calculated field
+- VLOOKUP to look up a category's margin %
+- SUMIFS to total a category's revenue from the raw rows
+- Column chart of profit margin % by category
+
+Spices has the highest margin (26.7%) and Dairy the lowest (7.4%).
+
+File: `Excel/store_sales_excel.xlsx`
+
 ## Repository structure
 
 ```
