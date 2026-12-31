@@ -187,6 +187,7 @@ store-sales-analysis/
 
 - **Python and pandas:** loading, inspecting, cleaning and reshaping data (`groupby`, `agg`, `fillna`, `drop_duplicates`, date handling)
 - **SQL (SQLite):** `SELECT`, `WHERE`, `GROUP BY`, aggregate functions, `CASE` and `JOIN`, with a row-count check after joining
+- **Excel:** pivot table with a calculated field, VLOOKUP, SUMIFS and a column chart
 - **Power BI:** DAX measures, slicers and an interactive dashboard (revenue, profit, margin %, revenue per day)
 - **Forecasting:** weekday-average forecast tested on 28 held-out days, compared with a one-number baseline, with separate error figures for ordinary days and the festival week
 - **Data cleaning:** duplicates, inconsistent text, missing values and wrong data types
