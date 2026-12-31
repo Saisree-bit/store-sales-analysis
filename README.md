@@ -124,6 +124,7 @@ An interactive dashboard built from `Data/sales_clean.csv`, with DAX measures fo
 
 **Files:** `Dashboard/store_sales_dashboard.pbix` (open it with Power BI Desktop, which is free for Windows) and `Dashboard/store_sales_dashboard.pdf` (a printable copy of the page).
 
+
 *The report contains the imported data, so it opens without the CSV. Refreshing it requires changing the data source path to your own copy of `Data/sales_clean.csv`. The data is synthetic.*
 
 ## Excel analysis
@@ -136,6 +137,8 @@ A category summary built in Excel from the cleaned data (synthetic).
 - Column chart of profit margin % by category
 
 Spices has the highest margin (26.7%) and Dairy the lowest (7.4%).
+
+![Profit margin % by category, chart built in Excel](images/excel_margin_chart.png)
 
 File: `Excel/store_sales_excel.xlsx`
 
@@ -151,6 +154,7 @@ store-sales-analysis/
 │   ├── sql_analysis.ipynb  (builds the SQLite database and runs the queries)
 │   └── forecast.ipynb      (weekday forecast tested on held-out days)
 ├── images/                 (charts used in this README)
+├── Excel/                  (Excel pivot table, formulas and chart)
 ├── Dashboard/
 │   ├── store_sales_dashboard.pbix  (Power BI report)
 │   ├── store_sales_dashboard.pdf   (printable copy)
